@@ -29,25 +29,6 @@ jobs:
           OUT_DIR: dist
         run: python3 scripts/generate_cards.py
 
-      - name: Generate contribution snake SVGs (light & dark)
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake-light.svg?palette=gitlab-light
-            dist/snake-dark.svg?palette=gitlab-dark
-
-      - name: Post-process snake SVGs (dot border radius 4.5px)
-        run: |
-          python3 - <<'EOF'
-          import pathlib
-          for name in ("dist/snake-light.svg", "dist/snake-dark.svg"):
-              p = pathlib.Path(name)
-              s = p.read_text(encoding="utf-8")
-              s = s.replace('rx="2" ry="2"', 'rx="4.5" ry="4.5"')
-              p.write_text(s, encoding="utf-8")
-          EOF
-
       - name: Publish generated SVGs to orphan output branch
         run: |
           cd dist
