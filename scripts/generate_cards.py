@@ -145,9 +145,9 @@ def compute_languages(repos: list[dict], now: dt.datetime) -> tuple[list[dict], 
             active_orig.append(repo)
 
     if len(active_orig) >= 3:
-        selected, window_label = active_orig, "近 90 天"
+        selected, window_label = active_orig, "Last 90d"
     else:
-        selected, window_label = all_orig, "公开原创仓库"
+        selected, window_label = all_orig, "Original repos"
 
     totals: dict[str, int] = {}
     colors: dict[str, str] = {}
@@ -304,10 +304,11 @@ def render_svg(
         )
     if not rel_els:
         rel_els.append(
-            f'<text x="468" y="96" class="label">暂无公开 Release 记录</text>'
+            f'<text x="468" y="96" class="label">No public releases yet</text>'
         )
 
-    contrib_label = f"近 30 天 {recent_contribs} 次贡献"
+    noun = "contribution" if recent_contribs == 1 else "contributions"
+    contrib_label = f"{recent_contribs} {noun} (30d)"
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(USERNAME)} active languages and recent releases">
   <defs>
@@ -350,7 +351,7 @@ def render_svg(
 
   <!-- Left Card: Active Languages -->
   <rect class="card" x="0.5" y="0.5" width="{card_w}" height="{card_h}" rx="6" />
-  <text x="20" y="30" class="label">近期活跃技术栈</text>
+  <text x="20" y="30" class="label">Active Tech Stack</text>
   <text x="411" y="30" text-anchor="end" class="label">{escape(lang_window)}</text>
   <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" fill="{t["track"]}" />
   <g clip-path="url(#lang-bar-clip)">
@@ -360,7 +361,7 @@ def render_svg(
 
   <!-- Right Card: Recent Releases -->
   <rect class="card" x="{right_x}" y="0.5" width="{card_w}" height="{card_h}" rx="6" />
-  <text x="468" y="30" class="label">近期发布节奏</text>
+  <text x="468" y="30" class="label">Recent Releases</text>
   <text x="859" y="30" text-anchor="end" class="label">{escape(contrib_label)}</text>
   {"".join(rel_els)}
 </svg>
