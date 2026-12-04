@@ -9,6 +9,11 @@ Writing: **[async23.com](https://async23.com/)**
 - **[codex-changes](https://github.com/Async23/codex-changes)** — File-first terminal UI in Go for inspecting OpenAI Codex edit timelines and word-level diffs outside Git repositories, including a zero-dependency `--demo` mode.
 - **[mermaid-ai-links](https://github.com/Async23/mermaid-ai-links)** — Local macOS bridge exposing a single core over CLI, signed loopback HTTP, and MCP to sync Markdown Mermaid blocks via single-target Chrome CDP with transient-fault retry (with C4 architecture docs).
 
+### Selected Upstream Contributions
+
+- **[bytedance/deer-flow#1928](https://github.com/bytedance/deer-flow/pull/1928)** *(merged)* — Preserved streamed Codex `response.output_item.done` items when `response.completed.output` returns empty, with `output_index` ordering regression tests.
+- **[liaohch3/claude-tap#398](https://github.com/liaohch3/claude-tap/pull/398)** *(merged)* — Enabled Node environment proxy forwarding and decoded zstd-compressed Pi SSE request bodies for trace capture without mutating upstream bytes, backed by a capture-only regression test.
+
 ### Selected Engineering Essays (zh)
 
 - **[Why Expensive Async Parsing Pipelines Should Not Bind to Page Containers](https://async23.com/articles/orthogonal-dimensions-of-domain-modeling/)** — Entity boundaries, minimal determinant sets, content-addressed memoization, early cutoff, and terminal retry states.
