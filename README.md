@@ -1,6 +1,6 @@
 Backend and AI agent engineer focused on multi-agent orchestration, crash-safe CLI/MCP tooling, and stateful backend systems.
 
-Writing: **[async23.com](https://async23.com/)**
+**[alfheim.me](https://alfheim.me/)** (personal site) · **[async23.com](https://async23.com/)** (writing)
 
 ### Selected Systems & Tooling
 
